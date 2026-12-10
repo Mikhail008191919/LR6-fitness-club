@@ -1,0 +1,19 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.16", nodesep="0.28", ranksep="0.48"];
+ node [shape=record, fontname="DejaVu Sans", fontsize=12, color="#333333", penwidth=1.2, margin="0.12,0.10"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#333333", arrowsize=0.7];
+ clients [label="{clients — Клиенты|PK id\lfull_name\lphone (UNIQUE)\l}"];
+ plans [label="{plans — Тарифы|PK id\lname (UNIQUE)\lduration_days\lprice\l}"];
+ memberships [label="{memberships — Абонементы|PK id\lFK client_id\lFK plan_id\lstarts_on, ends_on\lsale_price\l}"];
+ trainers [label="{trainers — Тренеры|PK id\lfull_name\lspecialty\l}"];
+ visits [label="{visits — Посещения|PK id\lFK membership_id\lFK trainer_id (NULL допустим)\lvisited_on\lUNIQUE(membership_id, visited_on)\l}"];
+ payments [label="{payments — Платежи|PK id\lFK membership_id (UNIQUE)\lamount\lpaid_on, method\l}"];
+ {rank=same; clients; plans;}
+ {rank=same; memberships; trainers;}
+ {rank=same; visits; payments;}
+ clients -> memberships [label="1 : N"];
+ plans -> memberships [label="1 : N"];
+ memberships -> visits [label="1 : N"];
+ memberships -> payments [label="1 : 0..1"];
+ trainers -> visits [label="1 : N"];
+}
